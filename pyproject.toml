@@ -1,0 +1,13 @@
+[project]
+name = "adaa-2x-eq-test"
+version = "0.1.0"
+description = "Can a fixed EQ make ADAA 2x as good as ADAA 4x?"
+requires-python = ">=3.11"
+dependencies = [
+    "tagodsp @ git+https://github.com/TagoBeats/tagodsp.git",
+    "numpy>=1.26",
+    "scipy>=1.12",
+]
+
+[tool.uv]
+package = false
