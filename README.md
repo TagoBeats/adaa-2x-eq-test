@@ -23,7 +23,7 @@ Everything below is one run of `adaa_2x_comp.py`, full output in [results.md](re
 
 ## What is not covered
 
-- **CPU is not measured here.** ADAA is a sample recursion, a numpy timing would measure numpy. Counting says ADAA 2x costs roughly half of ADAA 4x in the clip core, the 3-tap EQ adds 3 multiply-adds per sample. That needs a C++ benchmark.
+- **CPU is not measured in this repo.** ADAA is a sample recursion, a numpy timing would measure numpy. A separate C++ benchmark in my plugin code (private, so not reproducible from here) measured the clip core on an Apple M1 Pro (Release build, 48 kHz stereo, three runs): ADAA 2x with the 3-tap EQ in front of the clipper costs about 0.50 to 0.52 of ADAA 4x, and the EQ itself adds about 3 percent on top of ADAA 2x. In the full plugin chain, where roughly 150 ns per sample of other processing stays the same, ADAA 2x comes out at about 0.80 of ADAA 4x. One machine, one day.
 - Sine test signals at 44.1 kHz, three curves (FL soft clipper, hard clip, tanh), drives of 6 to 24 dB. Real material and a listening test are the next step and are not part of this repo.
 - The 3-tap FIR is a least squares fit and stays within about 0.3 dB up to 15 kHz. A biquad would fit better, it is not tested.
 - Above about 18 kHz the transition band of the resampler dominates, ADAA 4x itself sits at -4 dB at 20 kHz.
